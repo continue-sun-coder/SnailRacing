@@ -1,8 +1,15 @@
-import { _decorator, Component, Node, input, Input } from "cc";
+import { _decorator, Component, Node, input, Input, Collider } from "cc";
 const { ccclass, property } = _decorator;
 
 @ccclass("Player")
 export class Player extends Component {
+  // 导入赛车自身节点
+  // @property(Node)
+  // Player_Node: Node = null;
+  // 绑定时直接获取目标下的碰撞组件，而不需要控制节点，可以这么写，否则还是按上面的写法
+  @property(Collider)
+  Player_Collider: Collider = null;
+
   // 脚本中绑定节点/组件： @poperty(类型) 对象名：类型 = null
   @property(Node)
   // 绑定相机节点，让相机节点只跟随小车z轴移动
@@ -13,17 +20,23 @@ export class Player extends Component {
   Player_Speed: number = 50;
   // 小车是否左右移动
   Player_Move = { a: false, d: false };
+  // Player_Collider: Collider = null; // 小车的碰撞组件
 
-  // 监听玩家在键盘上的操作
   protected onLoad(): void {
+    // 监听玩家在键盘上的操作
     input.on(Input.EventType.KEY_DOWN, this.Key_Down, this);
     input.on(Input.EventType.KEY_UP, this.Key_Up, this);
+    // 监听碰撞
+    this.Player_Collider = this.Player_Collider.getComponent(Collider);
+    this.Player_Collider.on("onTriggerEnter", this.Start_Collider, this);
   }
   protected onDestroy(): void {
     input.off(Input.EventType.KEY_DOWN, this.Key_Down, this);
     input.off(Input.EventType.KEY_UP, this.Key_Up, this);
+    this.Player_Collider.off("onTriggerEnter", this.Start_Collider, this);
   }
 
+  // 小车左右移动回调函数 1
   Key_Down(key) {
     if (key.keyCode == 65) {
       this.Player_Move.a = true;
@@ -31,13 +44,18 @@ export class Player extends Component {
       this.Player_Move.d = true;
     }
   }
-
+  //小车左右移动的回调函数 2
   Key_Up(key) {
     if (key.keyCode == 65) {
       this.Player_Move.a = false;
     } else if (key.keyCode == 68) {
       this.Player_Move.d = false;
     }
+  }
+
+  // 开始碰撞的回调函数
+  Start_Collider() {
+    console.log("碰撞");
   }
 
   start() {}
