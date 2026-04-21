@@ -58,6 +58,14 @@ export class Player extends Component {
       P_pos.x = P_pos.x + Speed;
     }
 
+    // 限制小车左右移动距离，防止穿越墙体
+    // if (P_pos.x >= 42) {
+    //   P_pos.x = 42;
+    // } else if (P_pos.x <= -42) {
+    //   P_pos.x = -42;
+    // }
+    P_pos.x = Math.max(Math.min(P_pos.x, 42), -42);
+
     // 小车直行
     this.node.setPosition(P_pos.x, P_pos.y, P_pos.z - Speed);
     // 相机直行
