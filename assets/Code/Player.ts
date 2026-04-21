@@ -3,6 +3,11 @@ const { ccclass, property } = _decorator;
 
 @ccclass("Player")
 export class Player extends Component {
+  // 脚本中绑定节点/组件： @poperty(类型) 对象名：类型 = null
+  @property(Node)
+  // 绑定相机节点，让相机节点只跟随小车z轴移动
+  C_Node: Node = null;
+
   @property // 可以使变量在编辑器界面编辑
   // 小车的速度
   Player_Speed: number = 50;
@@ -41,14 +46,21 @@ export class Player extends Component {
     // 先获取该节点的位置，再修改位置
     // 有时会出现帧率变低的问题，速度会下降，这时候要进行帧时间补偿
     // deltaTime: 每一帧间隔的时间
-    const pos = this.node.getPosition();
+    const P_pos = this.node.getPosition();
+    const C_pos = this.C_Node.getPosition();
+    const Speed = deltaTime * this.Player_Speed;
+
+    // 小车左右移动
     if (this.Player_Move.a && !this.Player_Move.d) {
       // 玩家只按下了'A'，向左移动
-      pos.x = pos.x - deltaTime * this.Player_Speed;
+      P_pos.x = P_pos.x - Speed;
     } else if (this.Player_Move.d && !this.Player_Move.a) {
-      pos.x = pos.x + deltaTime * this.Player_Speed;
+      P_pos.x = P_pos.x + Speed;
     }
-    const z = pos.z - deltaTime * this.Player_Speed;
-    this.node.setPosition(pos.x, pos.y, z);
+
+    // 小车直行
+    this.node.setPosition(P_pos.x, P_pos.y, P_pos.z - Speed);
+    // 相机直行
+    this.C_Node.setPosition(C_pos.x, C_pos.y, C_pos.z - Speed);
   }
 }
