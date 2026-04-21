@@ -22,12 +22,14 @@ export class Player extends Component {
   Player_Move = { a: false, d: false };
   // Player_Collider: Collider = null; // 小车的碰撞组件
 
+  Move: boolean = true; //小车移动开关
+
   protected onLoad(): void {
     // 监听玩家在键盘上的操作
     input.on(Input.EventType.KEY_DOWN, this.Key_Down, this);
     input.on(Input.EventType.KEY_UP, this.Key_Up, this);
     // 监听碰撞
-    this.Player_Collider = this.Player_Collider.getComponent(Collider);
+    // this.Player_Collider = this.Player_Collider.getComponent(Collider);
     this.Player_Collider.on("onTriggerEnter", this.Start_Collider, this);
   }
   protected onDestroy(): void {
@@ -55,16 +57,27 @@ export class Player extends Component {
 
   // 开始碰撞的回调函数
   Start_Collider() {
-    console.log("碰撞");
+    // 碰到障碍物，小车停止游戏结束
+    this.Move = false;
+    console.log("失败");
   }
 
   start() {}
 
   update(deltaTime: number) {
+    // 如果碰撞，游戏结束，以下都不执行
+    if (!this.Move) {
+      return;
+    }
     // 先获取该节点的位置，再修改位置
     // 有时会出现帧率变低的问题，速度会下降，这时候要进行帧时间补偿
     // deltaTime: 每一帧间隔的时间
     const P_pos = this.node.getPosition();
+    if (P_pos.z <= -720) {
+      this.Move = false;
+      console.log("成功");
+      return;
+    }
     const C_pos = this.C_Node.getPosition();
     const Speed = deltaTime * this.Player_Speed;
 

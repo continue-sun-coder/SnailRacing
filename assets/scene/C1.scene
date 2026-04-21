@@ -1182,7 +1182,7 @@
     },
     "_enabled": true,
     "__prefab": null,
-    "Player_Node": null,
+    "Player_Collider": null,
     "C_Node": {
       "__id__": 2
     },
@@ -1352,7 +1352,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": -0.00004616496153175831,
@@ -1377,8 +1377,8 @@
     },
     "_enabled": true,
     "__prefab": null,
-    "Player_Node": {
-      "__id__": 35
+    "Player_Collider": {
+      "__id__": 38
     },
     "C_Node": {
       "__id__": 2
@@ -1572,7 +1572,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -1701,7 +1701,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -1830,7 +1830,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -1959,7 +1959,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -2088,7 +2088,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -2217,7 +2217,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -2346,7 +2346,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -2475,7 +2475,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -2604,7 +2604,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
@@ -2733,7 +2733,7 @@
     "_enabled": true,
     "__prefab": null,
     "_material": null,
-    "_isTrigger": false,
+    "_isTrigger": true,
     "_center": {
       "__type__": "cc.Vec3",
       "x": 0,
