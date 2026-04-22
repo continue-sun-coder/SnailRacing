@@ -1,8 +1,15 @@
-import { _decorator, Component, Node, input, Input, Collider } from "cc";
+import { _decorator, Component, Node, input, Input, Collider, Label } from "cc";
 const { ccclass, property } = _decorator;
 
 @ccclass("Player")
 export class Player extends Component {
+  // 控制文本组件，修改提示框的内容
+  @property(Label)
+  Tips_Label = null;
+  // 导入提示框的父节点
+  @property(Node)
+  Tips_Node: Node = null;
+
   // 导入赛车自身节点
   // @property(Node)
   // Player_Node: Node = null;
@@ -58,16 +65,13 @@ export class Player extends Component {
   // 开始碰撞的回调函数
   // C为默认参数，是碰撞相关信息
   Start_Collider(C) {
+    this.Tips_Node.active = true; // 节点显示
+    this.Move = false;
     const hitName = C.otherCollider.node.name;
-
-    if (!this.Move) return;
-
     if (hitName === "Win") {
-      this.Move = false;
-      console.log("成功");
+      this.Tips_Label.string = "成功！";
     } else {
-      this.Move = false;
-      console.log(`失败 - 撞到: ${hitName}`);
+      this.Tips_Label.string = "失败啦~";
     }
   }
 
