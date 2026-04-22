@@ -1,4 +1,13 @@
-import { _decorator, Component, Node, input, Input, Collider, Label } from "cc";
+import {
+  _decorator,
+  Component,
+  Node,
+  input,
+  Input,
+  Collider,
+  Label,
+  director,
+} from "cc";
 const { ccclass, property } = _decorator;
 
 @ccclass("Player")
@@ -75,6 +84,11 @@ export class Player extends Component {
     }
   }
 
+  // 重新开始按钮的执行函数
+  New_Game() {
+    // 通过加载场景/切换场景实现
+    director.loadScene("C1");
+  }
   start() {}
 
   update(deltaTime: number) {
